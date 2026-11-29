@@ -1,22 +1,93 @@
 {
   "_note": "Single source of truth for what each platform can ACTUALLY do today. Updated only from tested facts. 'publish' is only 'verified' when a public link was obtained.",
   "updated": "2026-11-29",
-  "levels": { "official_publish_verified": "正式发布（已验证，有公开链接）", "draft_verified": "草稿同步（已实测）", "draft_unreliable": "草稿同步（曾成功，目前不稳定）", "adapted_only": "只有适配稿", "needs_owner_decision": "需要你决定后才能继续" },
+  "levels": {
+    "official_publish_verified": "正式发布（已验证，有公开链接）",
+    "draft_verified": "草稿同步（已实测）",
+    "draft_unreliable": "草稿同步（曾成功，目前不稳定）",
+    "adapted_only": "只有适配稿",
+    "needs_owner_decision": "需要你决定后才能继续"
+  },
   "platforms": {
-    "weixin":      { "label": "微信公众号", "draft": "draft_verified", "publish": "none", "why": "个人主体；官方发布接口只对已认证账号开放（微信开放文档，2025-07 起）。认证状态待核实", "minManual": "后台草稿箱点“发表”，每篇约 1 次点击", "api": "freepublish/submit（需认证、AppID、IP 白名单）" },
-    "zhihu":       { "label": "知乎", "draft": "draft_verified", "publish": "none", "why": "无个人发文官方接口；2 篇曾被意外公开，原因未查明", "minManual": "创作中心草稿箱点“发布”" },
-    "toutiao":     { "label": "今日头条", "draft": "draft_verified", "publish": "none", "why": "开放平台已停运，无个人发文接口", "minManual": "头条号后台点“发布”" },
-    "baijiahao":   { "label": "百家号", "draft": "draft_verified", "publish": "candidate_official_api", "why": "官方有“内容发布 API”（app_id+app_token）；个人账号可用性来源矛盾，未验证", "minManual": "先在百家号后台“开发者服务”查看是否能获取 app_token；有则可对接，凭证只放本机" },
-    "sohu":        { "label": "搜狐号", "draft": "draft_verified", "publish": "none", "why": "未找到官方发文 API；第三方分发服务要求交出 cookie，不使用", "minManual": "搜狐号后台点“发布”" },
-    "weibo":       { "label": "微博", "draft": "draft_verified", "publish": "partial_official_api", "why": "官方 statuses/share 可发带官网链接的短博文（需创建微博应用并设置安全域名）；长文章接口只对机构开放", "minManual": "在 open.weibo.com 创建应用、绑定域名 yuankunfangwu.com、授权一次" },
-    "netease":     { "label": "网易号", "draft": "draft_unreliable", "publish": "none", "why": "登录检测曾为未登录，同步无有效结果", "minManual": "在 Edge 重新登录网易号" },
-    "xiaohongshu": { "label": "小红书", "draft": "draft_unreliable", "publish": "none", "why": "Wechatsync 同步挂起 12 分钟无响应，已暂停；AiToEarn 能操作但需决定（见下）", "minManual": "在场处理平台安全验证" },
-    "douyin":      { "label": "抖音图文", "draft": "draft_unreliable", "publish": "none", "why": "同上", "minManual": "同上" },
-    "channels":    { "label": "微信视频号", "draft": "adapted_only", "publish": "none", "why": "Wechatsync 不支持；只有 AiToEarn 声称能操作", "minManual": "手机端或视频号助手发布；本系统提供口播脚本" }
+    "weixin": {
+      "label": "微信公众号",
+      "draft": "draft_verified",
+      "publish": "none",
+      "why": "个人主体；是否认证、有无发布接口权限以公众号后台为准（未核实）。官方文档：2025-07 起个人主体账号不开放发布接口",
+      "minManual": "后台草稿箱点“发表”，每篇约 1 次点击",
+      "api": "freepublish/submit（需认证、AppID、IP 白名单）"
+    },
+    "zhihu": {
+      "label": "知乎",
+      "draft": "draft_verified",
+      "publish": "none",
+      "why": "无个人发文官方接口；2 篇曾被意外公开，原因未查明",
+      "minManual": "创作中心草稿箱点“发布”"
+    },
+    "toutiao": {
+      "label": "今日头条",
+      "draft": "draft_verified",
+      "publish": "none",
+      "why": "开放平台已停运，无个人发文接口",
+      "minManual": "头条号后台点“发布”"
+    },
+    "baijiahao": {
+      "label": "百家号",
+      "draft": "draft_verified",
+      "publish": "candidate_official_api",
+      "why": "官方有“内容发布 API”（app_id+app_token）；个人账号可用性来源矛盾，未验证",
+      "minManual": "第一优先：登录百家号后台“开发者服务”，查看账号是否能获取 app_id/app_token；有则只放本机凭证目录，不发给任何人"
+    },
+    "sohu": {
+      "label": "搜狐号",
+      "draft": "draft_verified",
+      "publish": "none",
+      "why": "未找到官方发文 API；第三方分发服务要求交出 cookie，不使用",
+      "minManual": "搜狐号后台点“发布”"
+    },
+    "weibo": {
+      "label": "微博",
+      "draft": "draft_verified",
+      "publish": "partial_official_api",
+      "why": "官方 statuses/share 可发带官网链接的短博文（需创建微博应用并设置安全域名）；长文章接口只对机构开放",
+      "minManual": "在 open.weibo.com 创建应用、绑定域名 yuankunfangwu.com、授权一次"
+    },
+    "netease": {
+      "label": "网易号",
+      "draft": "draft_unreliable",
+      "publish": "none",
+      "why": "登录检测曾为未登录，同步无有效结果",
+      "minManual": "在 Edge 重新登录网易号"
+    },
+    "xiaohongshu": {
+      "label": "小红书",
+      "draft": "draft_unreliable",
+      "publish": "none",
+      "why": "Wechatsync 同步曾无响应，已暂停；AiToEarn 已否决。保留适配稿，等待稳定后再试草稿",
+      "minManual": "在场处理平台安全验证"
+    },
+    "douyin": {
+      "label": "抖音图文",
+      "draft": "draft_unreliable",
+      "publish": "none",
+      "why": "Wechatsync 同步曾无响应，已暂停；AiToEarn 已否决。保留适配稿，等待稳定后再试草稿",
+      "minManual": "同上"
+    },
+    "channels": {
+      "label": "微信视频号",
+      "draft": "adapted_only",
+      "publish": "none",
+      "why": "Wechatsync 不支持，AiToEarn 已被否决；只保留适配稿与口播脚本",
+      "minManual": "手机端或视频号助手发布；本系统提供口播脚本"
+    }
   },
   "aitoearn": {
     "installed": "Edge 扩展 AiToEarn 3.3.11（状态：待你在 edge://extensions 关闭，未卸载）",
-    "coversPlatforms": ["douyin", "xiaohongshu", "channels(视频号)"],
+    "coversPlatforms": [
+      "douyin",
+      "xiaohongshu",
+      "channels(视频号)"
+    ],
     "staticFindings": [
       "代码中有 publishToMultiplePlatforms、publishSuccess/publishFailed 等发布流程，说明它能代为发布",
       "它读取抖音、小红书、视频号的登录 cookie（含 sessionid）并带 cookie 调用平台接口",
@@ -24,8 +95,8 @@
       "扩展有 debugger 和所有网站权限",
       "我没有运行它，因此无法证明 cookie 是否发往它的云端"
     ],
-    "decision": "needs_owner_decision",
+    "decision": "rejected_by_owner_2026-11-29",
     "risk": "把三个主要自媒体账号的登录态交给一个第三方扩展及其云端，一旦被滥用可能导致账号被盗或封号",
-    "notDoneBecause": "你要求不泄露凭证、不绕过账号安全。我不会替你启用，也不会运行它做发布测试"
+    "notDoneBecause": "负责人决定：暂不使用，不允许向未经安全核实的第三方传输登录凭证。本系统不会调用、启用或测试它"
   }
 }

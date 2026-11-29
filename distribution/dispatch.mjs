@@ -138,7 +138,11 @@ for (const entry of ordered) {
     s.status = ok ? "synced_draft" : loginProblem ? "needs_login" : "failed"; s.updatedAt = new Date().toISOString();
     if (loginProblem) s.attempts = Math.max(0, s.attempts - 1);
     // Keep only the result lines (✓/✗, the draft link, the summary) rather than progress noise.
-    s.note = redact(text.split("\n").filter((l) => /[✓✗]|同步完成|https?:\/\//.test(l)).map((l) => l.trim()).join(" | ")).slice(0, 300);
+    // Keep the platform's own reason too: the line right after "✗ <platform>", e.g. 登录态超时，请重新登录.
+    const lines = text.split("\n").map((l) => l.trim());
+    const failAt = lines.findIndex((l) => l.startsWith("✗"));
+    const why = failAt >= 0 ? lines.slice(failAt + 1).find((l) => l && !l.startsWith("同步完成")) : "";
+    s.note = redact(lines.filter((l) => /[✓✗]|同步完成|https?:\/\//.test(l)).concat(why ? [`原因：${why}`] : []).join(" | ")).slice(0, 300);
     s.egress = await egressSample(pid);
     log(`${entry.id} -> ${pid}: ${s.status}${ok ? "" : ` (${s.note})`} | egress: ${s.egress}`);
     fs.writeFileSync(queuePath, `${JSON.stringify(queue, null, 2)}\n`); // persist after every platform

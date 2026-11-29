@@ -1711,52 +1711,75 @@
       "sourceUrl": "https://yuankunfangwu.com/answers/xinzhuang-nanxiang-home-choice.html",
       "platforms": {
         "weixin": {
-          "status": "pending",
+          "status": "needs_login",
           "attempts": 0,
           "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子",
           "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/weixin.md",
           "contentHash": "7eb526c661f48d45",
-          "aiLabelReminder": "平台设置中勾选“AI辅助创作”"
+          "aiLabelReminder": "平台设置中勾选“AI辅助创作”",
+          "updatedAt": "2026-11-29T06:57:52.704Z",
+          "note": "✗ weixin | 同步完成: 0 成功, 1 失败 | 原因：登录态超时，请重新登录",
+          "egress": "未抓到该平台的直连（Edge 连接 40 条，其中经代理 37 条）"
         },
         "zhihu": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子？",
           "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/zhihu.md",
           "contentHash": "7eb526c661f48d45",
-          "aiLabelReminder": "发布页勾选“包含AI辅助创作”"
+          "aiLabelReminder": "发布页勾选“包含AI辅助创作”",
+          "updatedAt": "2026-11-29T06:53:41.576Z",
+          "note": "✓ zhihu (草稿) | https://zhuanlan.zhihu.com/p/2110385967102218669/edit | 同步完成: 1 成功, 0 失败",
+          "egress": "Edge 直连平台IP（本地网络）",
+          "verified": {
+            "at": "2026-11-29T07:00:27.730Z",
+            "method": "知乎创作中心列表截图（未打开编辑页）",
+            "result": "草稿箱 7→8，文章列表仍为 7 条，未公开"
+          }
         },
         "sohu": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子",
           "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/sohu.md",
           "contentHash": "7eb526c661f48d45",
-          "aiLabelReminder": "发布页按平台要求声明"
+          "aiLabelReminder": "发布页按平台要求声明",
+          "updatedAt": "2026-11-29T06:53:46.140Z",
+          "note": "✓ sohu (草稿) | https://mp.sohu.com/mpfe/v4/contentManagement/news/addarticle?spm=smmp.articlelist.0.0&contentStatus=2&id=1107949101 | 同步完成: 1 成功, 0 失败",
+          "egress": "Edge 直连平台IP（本地网络）"
         },
         "baijiahao": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子｜南翔买房卖房判断",
           "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/baijiahao.md",
           "contentHash": "7eb526c661f48d45",
-          "aiLabelReminder": "发布页勾选“AI创作声明”"
+          "aiLabelReminder": "发布页勾选“AI创作声明”",
+          "updatedAt": "2026-11-29T06:53:51.036Z",
+          "note": "✓ baijiahao (草稿) | https://baijiahao.baidu.com/builder/rc/edit?type=news&article_id=1883174583152966173 | 同步完成: 1 成功, 0 失败",
+          "egress": "未抓到该平台的直连（Edge 连接 37 条，其中经代理 33 条）"
         },
         "weibo": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "先确定每天要去哪里，再比较同样的钱能买到什么房子。",
           "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/weibo.md",
           "contentHash": "7eb526c661f48d45",
-          "aiLabelReminder": "按平台要求声明"
+          "aiLabelReminder": "按平台要求声明",
+          "updatedAt": "2026-11-29T06:53:55.654Z",
+          "note": "✓ weibo (草稿) | https://card.weibo.com/article/v5/editor#/draft/4003731 | 同步完成: 1 成功, 0 失败",
+          "egress": "未抓到该平台的直连（Edge 连接 38 条，其中经代理 34 条）"
         },
         "toutiao": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子（买房决策要点）",
           "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/toutiao.md",
           "contentHash": "7eb526c661f48d45",
-          "aiLabelReminder": "发布页勾选“引用AI”"
+          "aiLabelReminder": "发布页勾选“引用AI”",
+          "updatedAt": "2026-11-29T06:54:01.932Z",
+          "note": "✓ toutiao (草稿) | https://mp.toutiao.com/profile_v4/graphic/publish?pgc_id=7713483110062555675 | 同步完成: 1 成功, 0 失败",
+          "egress": "未抓到该平台的直连（Edge 连接 60 条，其中经代理 56 条）"
         },
         "xiaohongshu": {
           "status": "pending",
@@ -1784,7 +1807,8 @@
         }
       },
       "hash": "7eb526c661f48d45",
-      "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子"
+      "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子",
+      "priority": 1
     },
     "yk-malu-to-nanxiang-two-bedroom-upgrade": {
       "id": "yk-malu-to-nanxiang-two-bedroom-upgrade",
@@ -1792,12 +1816,15 @@
       "sourceUrl": "https://yuankunfangwu.com/answers/malu-to-nanxiang-two-bedroom-upgrade.html",
       "platforms": {
         "weixin": {
-          "status": "pending",
+          "status": "needs_login",
           "attempts": 0,
           "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？",
           "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/weixin.md",
           "contentHash": "a29db1a567fbc7bf",
-          "aiLabelReminder": "平台设置中勾选“AI辅助创作”"
+          "aiLabelReminder": "平台设置中勾选“AI辅助创作”",
+          "updatedAt": "2026-11-29T06:57:57.200Z",
+          "note": "✗ weixin | 同步完成: 0 成功, 1 失败 | 原因：登录态超时，请重新登录",
+          "egress": "未抓到该平台的直连（Edge 连接 39 条，其中经代理 36 条）"
         },
         "zhihu": {
           "status": "pending",
@@ -1808,36 +1835,48 @@
           "aiLabelReminder": "发布页勾选“包含AI辅助创作”"
         },
         "sohu": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？",
           "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/sohu.md",
           "contentHash": "a29db1a567fbc7bf",
-          "aiLabelReminder": "发布页按平台要求声明"
+          "aiLabelReminder": "发布页按平台要求声明",
+          "updatedAt": "2026-11-29T06:55:41.682Z",
+          "note": "✓ sohu (草稿) | https://mp.sohu.com/mpfe/v4/contentManagement/news/addarticle?spm=smmp.articlelist.0.0&contentStatus=2&id=1107950603 | 同步完成: 1 成功, 0 失败",
+          "egress": "Edge 直连平台IP（本地网络）"
         },
         "baijiahao": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？｜南翔买房卖房判断",
           "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/baijiahao.md",
           "contentHash": "a29db1a567fbc7bf",
-          "aiLabelReminder": "发布页勾选“AI创作声明”"
+          "aiLabelReminder": "发布页勾选“AI创作声明”",
+          "updatedAt": "2026-11-29T06:55:48.124Z",
+          "note": "✓ baijiahao (草稿) | https://baijiahao.baidu.com/builder/rc/edit?type=news&article_id=1883174705340632156 | 同步完成: 1 成功, 0 失败",
+          "egress": "未抓到该平台的直连（Edge 连接 47 条，其中经代理 44 条）"
         },
         "weibo": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "置换值不值，要看增加的支出能否解决现在真正不满意的地方。",
           "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/weibo.md",
           "contentHash": "a29db1a567fbc7bf",
-          "aiLabelReminder": "按平台要求声明"
+          "aiLabelReminder": "按平台要求声明",
+          "updatedAt": "2026-11-29T06:55:52.776Z",
+          "note": "✓ weibo (草稿) | https://card.weibo.com/article/v5/editor#/draft/4003732 | 同步完成: 1 成功, 0 失败",
+          "egress": "未抓到该平台的直连（Edge 连接 48 条，其中经代理 45 条）"
         },
         "toutiao": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？（置换决策要点）",
           "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/toutiao.md",
           "contentHash": "a29db1a567fbc7bf",
-          "aiLabelReminder": "发布页勾选“引用AI”"
+          "aiLabelReminder": "发布页勾选“引用AI”",
+          "updatedAt": "2026-11-29T06:55:58.038Z",
+          "note": "✓ toutiao (草稿) | https://mp.toutiao.com/profile_v4/graphic/publish?pgc_id=7713483614599578163 | 同步完成: 1 成功, 0 失败",
+          "egress": "未抓到该平台的直连（Edge 连接 48 条，其中经代理 45 条）"
         },
         "xiaohongshu": {
           "status": "pending",
@@ -1865,7 +1904,8 @@
         }
       },
       "hash": "a29db1a567fbc7bf",
-      "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？"
+      "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？",
+      "priority": 1
     },
     "yk-near-metro-home-worth-buying": {
       "id": "yk-near-metro-home-worth-buying",
@@ -1873,20 +1913,31 @@
       "sourceUrl": "https://yuankunfangwu.com/answers/near-metro-home-worth-buying.html",
       "platforms": {
         "weixin": {
-          "status": "pending",
+          "status": "needs_login",
           "attempts": 0,
           "title": "离地铁近、价格也不高，这套房就值得买吗？",
           "file": "distribution/out/yk-near-metro-home-worth-buying/weixin.md",
           "contentHash": "12332498f8613323",
-          "aiLabelReminder": "平台设置中勾选“AI辅助创作”"
+          "aiLabelReminder": "平台设置中勾选“AI辅助创作”",
+          "updatedAt": "2026-11-29T06:57:59.627Z",
+          "note": "✗ weixin | 同步完成: 0 成功, 1 失败 | 原因：登录态超时，请重新登录",
+          "egress": "未抓到该平台的直连（Edge 连接 39 条，其中经代理 36 条）"
         },
         "zhihu": {
-          "status": "pending",
-          "attempts": 0,
+          "status": "synced_draft",
+          "attempts": 1,
           "title": "离地铁近、价格也不高，这套房就值得买吗？",
           "file": "distribution/out/yk-near-metro-home-worth-buying/zhihu.md",
           "contentHash": "12332498f8613323",
-          "aiLabelReminder": "发布页勾选“包含AI辅助创作”"
+          "aiLabelReminder": "发布页勾选“包含AI辅助创作”",
+          "updatedAt": "2026-11-29T06:52:47.665Z",
+          "note": "✓ zhihu (草稿) | https://zhuanlan.zhihu.com/p/2110385740983047024/edit | 同步完成: 1 成功, 0 失败",
+          "egress": "Edge 直连平台IP（本地网络）",
+          "verified": {
+            "at": "2026-11-29T07:00:27.730Z",
+            "method": "知乎创作中心列表截图（未打开编辑页）",
+            "result": "草稿箱 7→8，文章列表仍为 7 条，未公开"
+          }
         },
         "sohu": {
           "status": "pending",
@@ -1946,7 +1997,8 @@
         }
       },
       "hash": "12332498f8613323",
-      "title": "离地铁近、价格也不高，这套房就值得买吗？"
+      "title": "离地铁近、价格也不高，这套房就值得买吗？",
+      "priority": 1
     }
   }
 }
