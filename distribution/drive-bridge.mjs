@@ -90,6 +90,24 @@ if (mode === "in") {
   save(); console.log(`DRIVE_IN copied=${n} images=${imgs}`);
 }
 
+if (mode === "library") {
+  // Full article library for ChatGPT/Codex: one folder per article with the complete body, the facts they may rely on,
+  // and the adapted per-platform versions. Read-only for them; nothing is regenerated or re-published.
+  const qa = JSON.parse(fs.readFileSync(path.join(root, "data/live-qa.json"), "utf8")).items.filter((i) => i.published && i.reviewStatus === "approved");
+  const q = JSON.parse(fs.readFileSync(path.join(root, "data/distribution-queue.json"), "utf8")).items;
+  const lib = path.join(base, "08-文章内容库"); fs.mkdirSync(lib, { recursive: true });
+  const NL = "\n", idx = [];
+  for (const i of qa) {
+    const e = q["yk-" + i.slug], dir = path.join(lib, i.slug); fs.mkdirSync(dir, { recursive: true });
+    const md = ["# " + i.question, "", "**一句话判断：** " + i.takeaway, "", i.answer, "", "## 核对要点", ...(i.decisionPoints || []).map((p, n) => (n + 1) + ". " + p), "", "---", "官网原文：https://yuankunfangwu.com/answers/" + i.slug + ".html"].join(NL);
+    fs.writeFileSync(path.join(dir, "正文.md"), md, "utf8");
+    fs.writeFileSync(path.join(dir, "资料.json"), JSON.stringify({ id: "yk-" + i.slug, slug: i.slug, question: i.question, takeaway: i.takeaway, category: i.category, region: i.region, keywords: i.keywords || [], datePublished: i.datePublished || i.date, dateModified: i.dateModified || i.date, url: "https://yuankunfangwu.com/answers/" + i.slug + ".html", platformStatus: e ? Object.fromEntries(Object.entries(e.platforms).map(([p, s]) => [p, s.status])) : {} }, null, 1), "utf8");
+    idx.push("| " + i.slug + " | " + i.question + " | " + i.category + " | " + (i.dateModified || i.date) + " | https://yuankunfangwu.com/answers/" + i.slug + ".html |");
+  }
+  fs.writeFileSync(path.join(lib, "目录.md"), ["# 文章内容库（自动生成）", "", "每篇一个文件夹：正文.md（完整正文）、资料.json（编号、关键词、各平台状态）。平台适配稿在 05-平台适配稿/<slug>/。", "", "| 编号(slug) | 标题 | 分类 | 更新日期 | 官网链接 |", "|---|---|---|---|---|", ...idx].join(NL), "utf8");
+  console.log("DRIVE_LIBRARY articles=" + qa.length);
+}
+
 if (mode === "plan") {
   // Adapted articles + a distribution list for the content-operations lead. Read-only for ChatGPT: edits to 05 are not read back.
   const rd = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(root, p), "utf8")); } catch { return d; } };

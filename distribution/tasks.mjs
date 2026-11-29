@@ -25,7 +25,7 @@ const statePath = path.join(secrets, "tasks-state.json");
 const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : { seen: {}, perHour: [] };
 const PLATFORMS = Object.keys(rd("distribution/platforms.json")).filter((k) => !k.startsWith("_"));
 const SIX = ["weixin", "zhihu", "sohu", "baijiahao", "toutiao", "weibo"];
-const ACTIONS = new Set(["query_status", "query_queue", "query_item", "sync_draft", "retry_item", "pause_platform", "resume_platform", "set_schedule", "update_article", "pause_all", "resume_all"]);
+const ACTIONS = new Set(["query_status", "query_queue", "query_capabilities", "request_publish", "record_published", "query_item", "sync_draft", "retry_item", "pause_platform", "resume_platform", "set_schedule", "update_article", "pause_all", "resume_all"]);
 const MAX_PER_HOUR = 30;
 const PII = /1[3-9]\d{9}|\d{17}[\dXx]|\d+\s*号\s*\d+\s*室|\d+\s*幢\s*\d+\s*室/;
 const UNVERIFIED = [[/成交(了)?\s*\d+\s*(套|笔|单)|累计成交|销冠|排名第一|行业第一/, "含未经核实的成交/排名表述"], [/(保证|包).{0,6}(上涨|升值|成交|学区|入学|落户)|稳赚|只涨不跌/, "含承诺性表述"], [/(客户|业主|买家|房东)[^。，]{0,6}(好评|五星|表示感谢)/, "含未经核实的客户评价"]];
@@ -33,7 +33,7 @@ const UNVERIFIED = [[/成交(了)?\s*\d+\s*(套|笔|单)|累计成交|销冠|排
 const summary = () => {
   const q = rd("data/distribution-queue.json").items, tot = {}, per = {};
   for (const e of Object.values(q)) for (const [p, s] of Object.entries(e.platforms)) { tot[s.status] = (tot[s.status] || 0) + 1; ((per[p] ||= {})[s.status] = (per[p][s.status] || 0) + 1); }
-  return { total: tot, perPlatform: per, controlSwitch: rd("data/distribution-control.json").enabled, mode: rd("data/distribution-control.json").mode, officialPublished: 0 };
+  return { total: tot, perPlatform: per, controlSwitch: rd("data/distribution-control.json").enabled, mode: rd("data/distribution-control.json").mode, officialPublished: Object.values(q).reduce((n, e) => n + Object.values(e.platforms).filter((s) => s.publish?.status === "published").length, 0) };
 };
 
 function run(t) {
@@ -43,6 +43,41 @@ function run(t) {
   const plats = () => { const p = t.platforms || []; need(Array.isArray(p) && p.length && p.every((x) => PLATFORMS.includes(x)), `平台必须是 ${PLATFORMS.join("/")} 之一`); return p; };
   switch (t.action) {
     case "query_status": return { summary: summary() };
+    case "query_capabilities": return rd("distribution/capabilities.json");
+    case "request_publish": {
+      // ChatGPT/Codex ask for an article to go to a set of platforms. The only path that exists today is the verified one:
+      // queue a DRAFT on each requested platform (never overwriting an existing draft or a needs_review item).
+      // The reply says, per platform, what will really happen and what a person still has to click. Nothing is published.
+      const e = item(), caps = rd("distribution/capabilities.json").platforms, out = {};
+      for (const p of plats()) {
+        const s = e.platforms[p], c = caps[p]; need(s, `${p} 无适配稿`);
+        const manual = c?.minManual || "平台后台人工确认发布";
+        if (["published", "published_observed"].includes(s.publish?.status)) { out[p] = { result: "已公开，不重复", link: s.publish.url || null }; continue; }
+        if (s.status === "synced_draft") { out[p] = { result: "草稿已存在，不重复创建", nextStep: manual }; continue; }
+        if (s.status === "needs_update") { out[p] = { result: "拒绝：该平台已有旧草稿，文章后来改过。同步程序只会新建草稿，重发会产生重复", nextStep: "在平台草稿箱手动更新或删除旧草稿后，用 retry_item（confirmReviewed=true）" }; continue; }
+        if (s.status === "needs_review") { out[p] = { result: "拒绝：待人工核对项，必须先在平台草稿箱确认没有同标题草稿，再用 retry_item", nextStep: "核对草稿箱" }; continue; }
+        if (s.status === "skipped") { out[p] = { result: "按主题跳过", nextStep: "如确需发布，先用 sync_draft 取消跳过" }; continue; }
+        if (!["pending", "failed", "needs_login"].includes(s.status)) { out[p] = { result: `当前状态 ${s.status}，不排队` }; continue; }
+        s.wantPublish = { requestedAt: new Date().toISOString(), by: t.id };
+        out[p] = { result: "已排队同步草稿（受每日上限和总开关控制）", autoPublish: c?.publish === "none" ? "否：无可用的个人官方发布通道" : `暂无：${c?.publish}`, nextStep: manual };
+      }
+      wr("data/distribution-queue.json", queue); return { result: out, note: "没有任何内容被正式发布；草稿同步由分发总开关控制，当前 enabled=" + control.enabled };
+    }
+    case "record_published": {
+      // The ONLY way an item becomes 'published': a real public link on that platform's own domain.
+      const e = item(), hosts = { weixin: /(^|\.)mp\.weixin\.qq\.com$/, zhihu: /(^|\.)zhihu\.com$/, toutiao: /(^|\.)toutiao\.com$/, baijiahao: /(^|\.)baidu\.com$/, sohu: /(^|\.)sohu\.com$/, weibo: /(^|\.)weibo\.(com|cn)$/, netease: /(^|\.)163\.com$/, xiaohongshu: /(^|\.)xiaohongshu\.com$/, douyin: /(^|\.)douyin\.com$/ };
+      const p = t.platforms?.[0]; need(Array.isArray(t.platforms) && t.platforms.length === 1 && PLATFORMS.includes(p), "record_published 必须恰好指定 1 个平台");
+      const link = t.params?.url; need(typeof link === "string" && /^https:\/\//.test(link) && link.length < 400, "params.url 必须是 https 公开链接");
+      let host; try { host = new URL(link).hostname; } catch { throw new Error("params.url 不是有效网址"); }
+      need(hosts[p]?.test(host), `链接域名 ${host} 与平台 ${p} 不匹配`);
+      need(!/(token|ticket|sessionid|sid)=/i.test(link), "链接含登录会话参数，请去掉后再提交");
+      need(!/\/(edit|draft|drafts|editor)(\/|$|\?|#)/i.test(link), "这是编辑页或草稿页链接，不是公开文章链接");
+      const s = e.platforms[p]; need(s, `${p} 无记录`);
+      s.publish = { status: "published", url: link, at: t.params?.publishedAt || new Date().toISOString(), recordedBy: t.id, source: "人工在平台后台发布后回填，链接来自平台公开页面" };
+      if (s.status !== "synced_draft") s.priorStatus = s.status;
+      s.status = "published";
+      wr("data/distribution-queue.json", queue); return { recorded: { platform: p, url: link }, note: "已记为正式发布。请再用无登录状态的浏览器打开该链接核对一次" };
+    }
     case "query_queue": {
       const p = t.params || {}, limit = Math.min(Number(p.limit) || 50, 100);
       if (p.status !== undefined) need(typeof p.status === "string" && /^[a-z_]{3,24}$/.test(p.status), "status 格式不正确");

@@ -1704,6 +1704,249 @@
       },
       "hash": "7b2f246ed6d13561",
       "title": "客厅看着很亮，餐厅和小房间却暗：看房时怎样查清楚？"
+    },
+    "yk-xinzhuang-nanxiang-home-choice": {
+      "id": "yk-xinzhuang-nanxiang-home-choice",
+      "slug": "xinzhuang-nanxiang-home-choice",
+      "sourceUrl": "https://yuankunfangwu.com/answers/xinzhuang-nanxiang-home-choice.html",
+      "platforms": {
+        "weixin": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/weixin.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "平台设置中勾选“AI辅助创作”"
+        },
+        "zhihu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子？",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/zhihu.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "发布页勾选“包含AI辅助创作”"
+        },
+        "sohu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/sohu.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "发布页按平台要求声明"
+        },
+        "baijiahao": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子｜南翔买房卖房判断",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/baijiahao.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "发布页勾选“AI创作声明”"
+        },
+        "weibo": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "先确定每天要去哪里，再比较同样的钱能买到什么房子。",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/weibo.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "按平台要求声明"
+        },
+        "toutiao": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子（买房决策要点）",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/toutiao.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "发布页勾选“引用AI”"
+        },
+        "xiaohongshu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "先确定每天要去哪里，再比较同样的钱能买到",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/xiaohongshu.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "发布页勾选“笔记含AI合成内容”"
+        },
+        "douyin": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "先确定每天要去哪里，再比较同样的钱能买到什么房子。",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/douyin.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "发布页勾选“内容由AI生成”"
+        },
+        "netease": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子",
+          "file": "distribution/out/yk-xinzhuang-nanxiang-home-choice/netease.md",
+          "contentHash": "7eb526c661f48d45",
+          "aiLabelReminder": "按平台要求声明"
+        }
+      },
+      "hash": "7eb526c661f48d45",
+      "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子"
+    },
+    "yk-malu-to-nanxiang-two-bedroom-upgrade": {
+      "id": "yk-malu-to-nanxiang-two-bedroom-upgrade",
+      "slug": "malu-to-nanxiang-two-bedroom-upgrade",
+      "sourceUrl": "https://yuankunfangwu.com/answers/malu-to-nanxiang-two-bedroom-upgrade.html",
+      "platforms": {
+        "weixin": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/weixin.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "平台设置中勾选“AI辅助创作”"
+        },
+        "zhihu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/zhihu.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "发布页勾选“包含AI辅助创作”"
+        },
+        "sohu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/sohu.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "发布页按平台要求声明"
+        },
+        "baijiahao": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？｜南翔买房卖房判断",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/baijiahao.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "发布页勾选“AI创作声明”"
+        },
+        "weibo": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "置换值不值，要看增加的支出能否解决现在真正不满意的地方。",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/weibo.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "按平台要求声明"
+        },
+        "toutiao": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？（置换决策要点）",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/toutiao.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "发布页勾选“引用AI”"
+        },
+        "xiaohongshu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "置换值不值，要看增加的支出能否解决现在真",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/xiaohongshu.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "发布页勾选“笔记含AI合成内容”"
+        },
+        "douyin": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "置换值不值，要看增加的支出能否解决现在真正不满意的地方。",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/douyin.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "发布页勾选“内容由AI生成”"
+        },
+        "netease": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？",
+          "file": "distribution/out/yk-malu-to-nanxiang-two-bedroom-upgrade/netease.md",
+          "contentHash": "a29db1a567fbc7bf",
+          "aiLabelReminder": "按平台要求声明"
+        }
+      },
+      "hash": "a29db1a567fbc7bf",
+      "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？"
+    },
+    "yk-near-metro-home-worth-buying": {
+      "id": "yk-near-metro-home-worth-buying",
+      "slug": "near-metro-home-worth-buying",
+      "sourceUrl": "https://yuankunfangwu.com/answers/near-metro-home-worth-buying.html",
+      "platforms": {
+        "weixin": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "离地铁近、价格也不高，这套房就值得买吗？",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/weixin.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "平台设置中勾选“AI辅助创作”"
+        },
+        "zhihu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "离地铁近、价格也不高，这套房就值得买吗？",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/zhihu.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "发布页勾选“包含AI辅助创作”"
+        },
+        "sohu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "离地铁近、价格也不高，这套房就值得买吗？",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/sohu.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "发布页按平台要求声明"
+        },
+        "baijiahao": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "离地铁近、价格也不高，这套房就值得买吗？｜南翔买房卖房判断",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/baijiahao.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "发布页勾选“AI创作声明”"
+        },
+        "weibo": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "近地铁只是一个条件，价格、居住条件和家庭需求必须一起比较。",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/weibo.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "按平台要求声明"
+        },
+        "toutiao": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "离地铁近、价格也不高，这套房就值得买吗？（买房决策要点）",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/toutiao.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "发布页勾选“引用AI”"
+        },
+        "xiaohongshu": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "近地铁只是一个条件，价格、居住条件和家庭",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/xiaohongshu.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "发布页勾选“笔记含AI合成内容”"
+        },
+        "douyin": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "近地铁只是一个条件，价格、居住条件和家庭需求必须一起比较。",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/douyin.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "发布页勾选“内容由AI生成”"
+        },
+        "netease": {
+          "status": "pending",
+          "attempts": 0,
+          "title": "离地铁近、价格也不高，这套房就值得买吗？",
+          "file": "distribution/out/yk-near-metro-home-worth-buying/netease.md",
+          "contentHash": "12332498f8613323",
+          "aiLabelReminder": "按平台要求声明"
+        }
+      },
+      "hash": "12332498f8613323",
+      "title": "离地铁近、价格也不高，这套房就值得买吗？"
     }
   }
 }

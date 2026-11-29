@@ -109,7 +109,7 @@ for (const entry of ordered) {
     const p = platforms[pid];
     if (!allowed.has(pid) || stalled.has(pid)) continue;
     if (!p?.verified) { s.note = "平台适配器尚未在已连接的扩展中验证，跳过"; continue; }
-    if (!["pending", "needs_update", "failed", "needs_login"].includes(s.status) || s.attempts >= MAX_ATTEMPTS) continue;
+    if (!["pending", "failed", "needs_login"].includes(s.status) || s.attempts >= MAX_ATTEMPTS) continue;
     if (done >= PER_RUN_LIMIT) { log("run limit reached; remaining items wait for the next run"); break; }
     if (doneToday(pid) >= dailyCap) continue;
     if (!run) { log(`would sync ${entry.id} -> ${pid} (${s.status}, attempt ${s.attempts + 1})`); continue; }
