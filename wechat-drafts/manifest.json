@@ -1,9 +1,42 @@
 {
   "version": 1,
-  "generatedAt": "2026-11-28T09:42:38.248Z",
+  "generatedAt": "2026-11-29T05:00:37.252Z",
   "source": "data/live-qa.json",
   "mode": "draft-only",
   "items": [
+    {
+      "id": "editorial-20261129-xinzhuang-nanxiang-home-choice",
+      "slug": "xinzhuang-nanxiang-home-choice",
+      "date": "2026-11-29",
+      "title": "莘庄和南翔怎么选？先看每天去哪，再比同预算的房子",
+      "author": "宋德旭",
+      "digest": "先确定每天要去哪里，再比较同样的钱能买到什么房子。",
+      "contentSourceUrl": "https://yuankunfangwu.com/answers/xinzhuang-nanxiang-home-choice.html",
+      "htmlFile": "2026-11-29-xinzhuang-nanxiang-home-choice.html",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "editorial-20261129-malu-to-nanxiang-two-bedroom-upgrade",
+      "slug": "malu-to-nanxiang-two-bedroom-upgrade",
+      "date": "2026-11-29",
+      "title": "从马陆换到南翔，还是两房，值得多花这笔钱吗？",
+      "author": "宋德旭",
+      "digest": "置换值不值，要看增加的支出能否解决现在真正不满意的地方。",
+      "contentSourceUrl": "https://yuankunfangwu.com/answers/malu-to-nanxiang-two-bedroom-upgrade.html",
+      "htmlFile": "2026-11-29-malu-to-nanxiang-two-bedroom-upgrade.html",
+      "reviewStatus": "approved"
+    },
+    {
+      "id": "editorial-20261129-near-metro-home-worth-buying",
+      "slug": "near-metro-home-worth-buying",
+      "date": "2026-11-29",
+      "title": "离地铁近、价格也不高，这套房就值得买吗？",
+      "author": "宋德旭",
+      "digest": "近地铁只是一个条件，价格、居住条件和家庭需求必须一起比较。",
+      "contentSourceUrl": "https://yuankunfangwu.com/answers/near-metro-home-worth-buying.html",
+      "htmlFile": "2026-11-29-near-metro-home-worth-buying.html",
+      "reviewStatus": "approved"
+    },
     {
       "id": "editorial-20261124-home-clubhouse-running-cost",
       "slug": "home-clubhouse-running-cost",
