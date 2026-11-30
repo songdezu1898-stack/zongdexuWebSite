@@ -82,7 +82,7 @@ async function googleToken(sa) {
 }
 h("四、Google Search Console");
 const saText = secret("gsc-service-account.json");
-if (!saText) { L.push("- 待授权：未找到服务账号密钥（见《SEO运营与授权清单.md》）。收录、曝光、点击、排名暂无法自动获取。"); pending.push("Google Search Console"); }
+if (!saText) { L.push("- 待授权：未找到服务账号密钥（见《docs/SEO运营与授权清单.md》）。收录、曝光、点击、排名暂无法自动获取。"); pending.push("Google Search Console"); }
 else {
   try {
     const token = await googleToken(JSON.parse(saText));
@@ -136,7 +136,7 @@ else {
 // 5. Bing Webmaster -------------------------------------------------------------
 h("五、Bing Webmaster Tools");
 const bingKey = secret("bing-api-key.txt");
-if (!bingKey) { L.push("- 待授权：未找到 Bing API Key（见《SEO运营与授权清单.md》）。"); pending.push("Bing Webmaster"); }
+if (!bingKey) { L.push("- 待授权：未找到 Bing API Key（见《docs/SEO运营与授权清单.md》）。"); pending.push("Bing Webmaster"); }
 else {
   const bing = async (method) => {
     const r = await fetch(`https://ssl.bing.com/webmaster/api.svc/json/${method}?apikey=${encodeURIComponent(bingKey)}&siteUrl=${encodeURIComponent(site + "/")}`);
@@ -165,7 +165,7 @@ for (const f of sheets) {
   const mentioned = done.filter((r) => r[4] === "1").length, linked = done.filter((r) => r[5] === "1").length, wrong = done.filter((r) => r[6] === "错").length;
   L.push(`- ${f}：已测 ${done.length} 项；提到品牌 ${mentioned}，给出本站链接 ${linked}，信息有误 ${wrong}`);
 }
-if (!shown) L.push("- 尚无已填写的测试记录（表中测试日期为空）。AI 引用不能由后台获取，只能按《GEO效果测试说明.md》人工提问记录。");
+if (!shown) L.push("- 尚无已填写的测试记录（表中测试日期为空）。AI 引用不能由后台获取，只能按《docs/GEO效果测试说明.md》人工提问记录。");
 
 // 7. conversions -------------------------------------------------------------------
 h("七、访问与咨询转化");
